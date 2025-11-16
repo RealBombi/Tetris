@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Tetris</h1>
+        <div class="controls-top">
+          <button id="btn-pause" title="Pause (P)">Pause</button>
+          <button id="btn-restart" title="Restart (R)">Restart</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="playfield">
+          <canvas id="board" width="240" height="480" aria-label="Tetris Board"></canvas>
+          <div id="overlay" class="overlay hidden"></div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="stats">
+            <div><span class="label">Score</span><span id="score">0</span></div>
+            <div><span class="label">Level</span><span id="level">0</span></div>
+            <div><span class="label">Lines</span><span id="lines">0</span></div>
+            <div><span class="label">Best</span><span id="best">0</span></div>
+          </div>
+          <div class="panels">
+            <div class="panel">
+              <h3>Next</h3>
+              <canvas id="next" width="120" height="120"></canvas>
+            </div>
+            <div class="panel">
+              <h3>Hold</h3>
+              <canvas id="hold" width="120" height="120"></canvas>
+            </div>
+          </div>
+          <div class="help">
+            <h3>Controls</h3>
+            <ul>
+              <li>Left/Right: Move</li>
+              <li>Up/X: Rotate CW</li>
+              <li>Z: Rotate CCW</li>
+              <li>Down: Soft drop</li>
+              <li>Space: Hard drop</li>
+              <li>Shift/C: Hold</li>
+              <li>P: Pause, R: Restart</li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <div class="mobile-controls">
+          <button data-act="left" aria-label="Left">◀</button>
+          <button data-act="rotate-ccw" aria-label="Rotate CCW">⟲</button>
+          <button data-act="down" aria-label="Down">▼</button>
+          <button data-act="rotate-cw" aria-label="Rotate CW">⟳</button>
+          <button data-act="right" aria-label="Right">▶</button>
+        </div>
+        <div class="mobile-controls second-row">
+          <button data-act="hold" class="wide" aria-label="Hold">Hold</button>
+          <button data-act="hard" class="wide" aria-label="Hard Drop">Hard Drop</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+  </html>
+
